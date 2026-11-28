@@ -31,7 +31,7 @@ export function About() {
             {c}
           </p>
         </div>
-        <div data-reveal>
+        <div data-reveal style={{ '--rd': '120ms' } as React.CSSProperties}>
           <h2 className={styles.heading}>{t.about.workHeading}</h2>
           <p>{t.about.work}</p>
         </div>

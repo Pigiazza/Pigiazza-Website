@@ -13,7 +13,9 @@ const it: Messages = {
   },
   toggles: { lang: 'Lingua', switchTo: 'English' },
   hero: {
-    role: 'Sviluppatore di Mod, Plugin, Addon e Porting per Minecraft',
+    pre: 'Sviluppo',
+    words: ['mod', 'plugin', 'addon', 'porting'],
+    post: 'per Minecraft, su commissione.',
     cta: 'Ordina su Fiverr',
     scroll: 'Scorri in basso',
   },
@@ -74,12 +76,12 @@ const it: Messages = {
   services: {
     heading: 'Servizi',
     sub: 'Quattro servizi, tre pacchetti ciascuno. Scegli e ordina su Fiverr.',
-    from: 'Da ${n}',
-    open: 'Apri su Fiverr',
-    packages: 'Pacchetti',
+    from: 'da ${n}',
+    order: 'Ordina su Fiverr',
+    delivery: 'Consegna',
+    revisions: 'Revisioni',
     days: '{n} giorni',
-    revisions: '{n} rev.',
-    chips: ['Consegna veloce', 'Revisioni incluse', 'Supporto dopo la consegna'],
+    toggle: 'Mostra i pacchetti',
     items: {
       mod: { title: 'Mod', lead: 'Nuovi oggetti, blocchi, mob e meccaniche, come vera mod per Fabric, Forge o NeoForge.' },
       plugin: { title: 'Plugin', lead: 'Funzioni lato server per Paper e Spigot: comandi, GUI, economia, eventi. I giocatori non installano nulla.' },

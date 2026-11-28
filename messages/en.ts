@@ -11,7 +11,9 @@ const en = {
   },
   toggles: { lang: 'Language', switchTo: 'Italiano' },
   hero: {
-    role: 'Minecraft Mod, Plugin, Addon & Porting Developer',
+    pre: 'I build',
+    words: ['mods', 'plugins', 'addons', 'version ports'],
+    post: 'for Minecraft, on commission.',
     cta: 'Order on Fiverr',
     scroll: 'Scroll down',
   },
@@ -72,12 +74,12 @@ const en = {
   services: {
     heading: 'Services',
     sub: 'Four services, three packages each. Pick one and order it on Fiverr.',
-    from: 'From ${n}',
-    open: 'Open on Fiverr',
-    packages: 'Packages',
+    from: 'from ${n}',
+    order: 'Order on Fiverr',
+    delivery: 'Delivery',
+    revisions: 'Revisions',
     days: '{n} days',
-    revisions: '{n} rev.',
-    chips: ['Fast delivery', 'Revisions included', 'Support after delivery'],
+    toggle: 'Show packages',
     items: {
       mod: { title: 'Mods', lead: 'New items, blocks, mobs and mechanics, built as a real mod for Fabric, Forge or NeoForge.' },
       plugin: { title: 'Plugins', lead: 'Server-side features for Paper and Spigot: commands, GUIs, economy, events. Nothing to install for players.' },

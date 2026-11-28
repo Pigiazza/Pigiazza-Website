@@ -28,6 +28,7 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
 
   --z-raised: 1;
   --z-dock: 100;
@@ -146,48 +147,35 @@ button {
   border: 0;
 }
 
-/* Scroll-driven reveal. Visible by default; browsers with scroll timelines
-   get the entrance on top. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    [data-reveal='left'] {
-      animation-name: reveal-left;
-    }
-    [data-reveal='scale'] {
-      animation-name: reveal-scale;
-    }
-  }
+/* Reveal on enter. Hidden only when JS runs (the .js class is set before
+   paint); Motion.tsx adds data-shown once, and the transition does the rest. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1s var(--ease-out) var(--rd, 0s),
+    transform 1.2s var(--ease-expo) var(--rd, 0s);
 }
 
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
+.js [data-reveal='left'] {
+  transform: translateX(-48px) rotate(-3deg);
 }
 
-@keyframes reveal-left {
-  from {
-    opacity: 0;
-    transform: translateX(-56px) rotate(-3deg);
-  }
+.js [data-reveal='scale'] {
+  transform: scale(0.94);
 }
 
-@keyframes reveal-scale {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
+.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    transform: none;
   }
   *,
   *::before,

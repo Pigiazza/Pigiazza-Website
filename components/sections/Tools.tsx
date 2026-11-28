@@ -26,11 +26,13 @@ export function Tools() {
       </h2>
       <ul className={styles.grid}>
         {tools.map((tool, i) => (
-          <li key={tool.name} className={styles.tile} data-reveal="scale" style={{ '--i': i } as React.CSSProperties}>
-            <span className={styles.logo}>
-              <Image src={tool.src} alt="" width={40} height={40} />
-            </span>
-            <span className={styles.name}>{tool.name}</span>
+          <li key={tool.name} data-reveal="scale" style={{ '--rd': `${(i % 5) * 70 + Math.floor(i / 5) * 90}ms` } as React.CSSProperties}>
+            <div className={styles.tile}>
+              <span className={styles.logo}>
+                <Image src={tool.src} alt="" width={40} height={40} />
+              </span>
+              <span className={styles.name}>{tool.name}</span>
+            </div>
           </li>
         ))}
       </ul>

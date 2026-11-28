@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { WordSwap } from '../WordSwap';
 import { useI18n } from '@/lib/i18n';
 import { FIVERR_PROFILE } from '@/lib/services';
 import styles from './Hero.module.css';
@@ -124,7 +125,11 @@ export function Hero() {
         </svg>
       </h1>
 
-      <p className={styles.role}>{t.hero.role}</p>
+      <p className={styles.role}>
+        {t.hero.pre} <WordSwap words={t.hero.words} />
+        <br />
+        {t.hero.post}
+      </p>
 
       <a href={FIVERR_PROFILE} target="_blank" rel="noopener noreferrer" className={styles.cta}>
         <span>{t.hero.cta}</span>

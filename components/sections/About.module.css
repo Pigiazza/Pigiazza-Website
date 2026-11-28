@@ -30,12 +30,12 @@
     0 0 0 1px var(--line-strong),
     0 40px 80px -30px rgb(0 0 0 / 0.9);
   transform: rotate(-6deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.7s var(--ease-expo);
+  transition: transform 1.1s var(--ease-expo);
 }
 
 .photo:hover {
   transform: rotate(-2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03);
-  transition-duration: 0.25s;
+  transition-duration: 0.6s;
 }
 
 .photo img {
@@ -50,7 +50,7 @@
   inset: 0;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.22), transparent 55%);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.7s var(--ease-soft);
 }
 
 .photo:hover .shine {

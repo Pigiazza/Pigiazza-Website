@@ -1,4 +1,5 @@
 import { Dock } from '@/components/Dock';
+import { Motion } from '@/components/Motion';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { Work } from '@/components/sections/Work';
@@ -18,6 +19,7 @@ export default function Page() {
       </main>
       <Footer />
       <Dock />
+      <Motion />
     </>
   );
 }
