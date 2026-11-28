@@ -1,97 +1,97 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
-import { PackageCard } from './PackageCard';
-import { useI18n } from '@/lib/i18n';
-import { services } from '@/lib/services';
+import { useRef } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { useTilt } from '../hooks';
 import { SERVICE_ICONS } from '../serviceIcons';
-import { nextTabIndex } from '@/lib/tabs';
-import section from './Section.module.css';
+import { useI18n } from '@/lib/i18n';
+import { FIVERR_PROFILE, services, type Service } from '@/lib/services';
 import styles from './Services.module.css';
+
+const TIER_LABEL = { basic: 'Basic', standard: 'Standard', premium: 'Premium' } as const;
+
+function ServiceCard({ service, index }: { service: Service; index: number }) {
+  const { t } = useI18n();
+  const ref = useRef<HTMLElement>(null);
+  useTilt(ref, 2.5);
+  const copy = t.services.items[service.id];
+  const Icon = SERVICE_ICONS[service.id];
+
+  return (
+    <article ref={ref} className={styles.card} data-reveal style={{ '--i': index } as React.CSSProperties}>
+      <span className={styles.spot} aria-hidden="true" />
+      <header className={styles.top}>
+        <span className={styles.label}>
+          <span className={styles.live} aria-hidden="true" />
+          {t.services.from.replace('{n}', String(service.packages[0].priceUsd))}
+        </span>
+        <a
+          href={service.gigUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.open}
+          aria-label={`${copy.title}: ${t.services.open}`}
+        >
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      </header>
+
+      <h3 className={styles.title}>
+        <Icon aria-hidden="true" />
+        {copy.title}
+      </h3>
+      <p className={styles.lead}>{copy.lead}</p>
+
+      <ul className={styles.chips}>
+        {t.services.chips.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ul>
+
+      <div>
+        <p className={styles.pkgHead}>{t.services.packages}</p>
+        <ul className={styles.packages}>
+          {service.packages.map((p) => (
+            <li key={p.tier}>
+              <span className={styles.tier}>{TIER_LABEL[p.tier]}</span>
+              <span className={styles.meta}>
+                {t.services.days.replace('{n}', String(p.days))} · {t.services.revisions.replace('{n}', String(p.revisions))}
+              </span>
+              <strong className={styles.price}>${p.priceUsd}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
 
 export function Services() {
   const { t } = useI18n();
-  const [index, setIndex] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const service = services[index];
-  const copy = t.services.items[service.id];
-  const ActiveIcon = SERVICE_ICONS[service.id];
-
-  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    const next = nextTabIndex(index, e.key, services.length);
-    if (next === null) return;
-    e.preventDefault();
-    setIndex(next);
-    tabs.current[next]?.focus();
-  }
-
   return (
-    <section id="services" className={section.section}>
-      <div className={section.inner}>
-        <div className={section.head} data-reveal>
-          <h2 className={section.heading}>{t.services.heading}</h2>
-          <p className={section.sub}>{t.services.sub}</p>
-        </div>
+    <section id="services" className={styles.services}>
+      <header className={styles.head} data-reveal>
+        <h2 className={styles.heading}>{t.services.heading}</h2>
+        <p className={styles.sub}>{t.services.sub}</p>
+      </header>
 
-        <div
-          role="tablist"
-          aria-label={t.services.tablist}
-          onKeyDown={onKeyDown}
-          className={styles.tablist}
-          style={{ '--active': index, '--count': services.length } as React.CSSProperties}
+      <div className={styles.grid}>
+        {services.map((s, i) => (
+          <ServiceCard key={s.id} service={s} index={i} />
+        ))}
+        <a
+          href={FIVERR_PROFILE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.more}
           data-reveal
         >
-          <span className={styles.indicator} aria-hidden="true" />
-          {services.map((s, i) => {
-            const Icon = SERVICE_ICONS[s.id];
-            return (
-              <button
-                key={s.id}
-                ref={(el) => {
-                  tabs.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`tab-${s.id}`}
-                aria-selected={i === index}
-                aria-controls="services-panel"
-                tabIndex={i === index ? 0 : -1}
-                className={styles.tab}
-                onClick={() => setIndex(i)}
-              >
-                <Icon aria-hidden="true" />
-                <span className={styles.tabText}>
-                  <span>{t.services.items[s.id].tab}</span>
-                  <span className={styles.tabFrom}>{t.services.from.replace('{n}', String(s.packages[0].priceUsd))}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div role="tabpanel" id="services-panel" aria-labelledby={`tab-${service.id}`} className={styles.panel}>
-          <p key={`lead-${service.id}`} className={styles.lead}>
-            <span className={styles.leadIcon}>
-              <ActiveIcon aria-hidden="true" />
-            </span>
-            {copy.lead}
-          </p>
-          <div className={styles.grid}>
-            {service.packages.map((pkg, i) => (
-              <PackageCard
-                key={pkg.tier}
-                swapKey={service.id}
-                pkg={pkg}
-                order={i}
-                name={copy.packages[pkg.tier].name}
-                desc={copy.packages[pkg.tier].desc}
-                gigUrl={service.gigUrl}
-                featured={pkg.tier === 'standard'}
-              />
-            ))}
-          </div>
-        </div>
+          <span className={styles.plus} aria-hidden="true">
+            <Plus />
+          </span>
+          <span className={styles.moreTitle}>{t.services.more.title}</span>
+          <span className={styles.moreBody}>{t.services.more.body}</span>
+        </a>
       </div>
     </section>
   );

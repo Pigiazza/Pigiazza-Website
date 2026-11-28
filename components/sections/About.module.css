@@ -1,109 +1,83 @@
 .about {
   display: grid;
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(48px, 7vw, 96px);
   align-items: center;
+  width: min(var(--page-max), 100%);
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 140px) var(--gutter);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .about {
-    grid-template-columns: minmax(260px, 400px) 1fr;
+    grid-template-columns: 0.9fr 1.1fr;
   }
 }
 
-.portrait {
-  position: relative;
-  justify-self: center;
-  /* Leave room for the tilted card behind it so it never gets clipped. */
-  width: min(calc(100% - 28px), 400px);
-  margin-right: 14px;
-}
-
-@media (max-width: 859px) {
-  .portrait {
-    width: min(calc(100% - 28px), 300px);
-  }
-}
-
-/* A warm disc offset behind the photo, like a sticker peeking out. */
-.portrait::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-lg);
-  background: var(--accent);
-  transform: rotate(5deg) translate(3%, 3%);
-  transition: transform 0.7s var(--ease-expo);
+.photoWrap {
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
 }
 
 .photo {
   position: relative;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-  box-shadow: 0 30px 60px -30px var(--shadow);
+  width: min(380px, 78vw);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--tile);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 40px 80px -30px rgb(0 0 0 / 0.9);
+  transform: rotate(-6deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.7s var(--ease-expo);
 }
 
-.portrait:hover::before {
-  transform: rotate(8deg) translate(4%, 4%);
+.photo:hover {
+  transform: rotate(-2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03);
+  transition-duration: 0.25s;
 }
 
-.portrait:hover .photo {
-  transform: rotate(-3deg) scale(1.02);
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.copy {
+/* Light that follows the cursor across the photo. */
+.shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.22), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.photo:hover .shine {
+  opacity: 1;
+}
+
+.text {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-10);
+  max-width: 62ch;
+  color: #d4d4d4;
+  font-size: var(--step-0);
 }
 
-.alias {
-  color: var(--accent-text);
-}
-
-.body {
-  max-width: 58ch;
-  color: var(--ink-soft);
-  font-size: var(--step-1);
-  line-height: 1.55;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--s-3);
-  list-style: none;
-  margin: var(--s-2) 0 0;
-  padding: 0;
-}
-
-.facts li {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
+.text strong {
+  color: var(--ink);
   font-weight: 700;
 }
 
-.factIcon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  color: var(--accent-text);
-  box-shadow: 0 0 0 1px var(--line);
-  transition: transform 0.5s var(--ease-expo);
+.hl {
+  background: var(--gradient) no-repeat left bottom / 100% 2px;
+  padding-bottom: 2px;
 }
 
-.factIcon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.facts li:hover .factIcon {
-  transform: rotate(-10deg) scale(1.1);
+.heading {
+  margin-bottom: var(--s-3);
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--ink);
 }

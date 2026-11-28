@@ -1,41 +1,39 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
-import { Code, Layers, MapPin, Zap } from 'lucide-react';
+import { useTilt } from '../hooks';
 import { useI18n } from '@/lib/i18n';
-import { LiveClock } from '../LiveClock';
-import section from './Section.module.css';
 import styles from './About.module.css';
-
-const factIcons = [MapPin, Code, Layers, Zap];
 
 export function About() {
   const { t } = useI18n();
+  const card = useRef<HTMLDivElement>(null);
+  useTilt(card, 10);
+  const [a, name, b, role, c] = t.about.body;
+
   return (
-    <section id="about" className={section.section}>
-      <div className={`${section.inner} ${styles.about}`}>
-        <div className={styles.portrait} data-reveal="scale">
-          <Image src="/profile-icon.png" alt={t.about.avatarAlt} width={420} height={420} className={styles.photo} />
+    <section id="about" className={styles.about}>
+      <div className={styles.photoWrap} data-reveal="left">
+        <div ref={card} className={styles.photo}>
+          <Image src="/profile-icon.png" alt={t.about.avatarAlt} width={400} height={400} sizes="(min-width: 900px) 380px, 80vw" />
+          <span className={styles.shine} aria-hidden="true" />
         </div>
-        <div className={styles.copy} data-reveal>
-          <h2 className={section.heading}>
-            {t.about.heading} <span className={styles.alias}>{t.about.alias}</span>
-          </h2>
-          <p className={styles.body}>{t.about.body}</p>
-          <ul className={styles.facts}>
-            {t.about.facts.map((fact, i) => {
-              const Icon = factIcons[i];
-              return (
-                <li key={fact}>
-                  <span className={styles.factIcon}>
-                    <Icon aria-hidden="true" />
-                  </span>
-                  {fact}
-                </li>
-              );
-            })}
-          </ul>
-          <LiveClock />
+      </div>
+      <div className={styles.text}>
+        <div data-reveal>
+          <h2 className={styles.heading}>{t.about.heading}</h2>
+          <p>
+            {a}
+            <strong className={styles.hl}>{name}</strong>
+            {b}
+            <strong>{role}</strong>
+            {c}
+          </p>
+        </div>
+        <div data-reveal>
+          <h2 className={styles.heading}>{t.about.workHeading}</h2>
+          <p>{t.about.work}</p>
         </div>
       </div>
     </section>

@@ -33,7 +33,7 @@ export function buildJsonLd() {
             highPrice: s.packages[2].priceUsd,
             offerCount: s.packages.length,
             url: s.gigUrl,
-            itemOffered: { '@type': 'Service', name: `Minecraft ${en.services.items[s.id].tab}` },
+            itemOffered: { '@type': 'Service', name: `Minecraft ${en.services.items[s.id].title}` },
           })),
         },
       },
