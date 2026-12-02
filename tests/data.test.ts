@@ -37,15 +37,14 @@ describe('services', () => {
 });
 
 describe('projects', () => {
-  it('lists Hug & Marry and Create: Raw', () => {
-    expect(projects.map((p) => p.id)).toEqual(['hugMarry', 'createRaw']);
+  it('lists Blockbuster, Hug & Marry and Create: Raw', () => {
+    expect(projects.map((p) => p.id)).toEqual(['blockbuster', 'hugMarry', 'createRaw']);
   });
 
-  it('has 5 stars and three integer scores between 1 and 5', () => {
+  it('has 5 stars and either a picture or a port to show', () => {
     for (const p of projects) {
       expect(p.stars).toBe(5);
-      const scores = [p.scores.communication, p.scores.quality, p.scores.value];
-      for (const v of scores) expect(Number.isInteger(v) && v >= 1 && v <= 5).toBe(true);
+      expect(Boolean(p.image || p.port)).toBe(true);
     }
   });
 

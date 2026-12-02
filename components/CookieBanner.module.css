@@ -1,0 +1,205 @@
+.banner,
+.banner[data-spot] {
+  position: fixed;
+}
+
+.banner {
+  --spot-r: var(--r-lg);
+  left: var(--s-4);
+  bottom: calc(env(safe-area-inset-bottom) + var(--s-4));
+  z-index: 300;
+  isolation: isolate;
+  display: grid;
+  gap: var(--s-3);
+  width: min(400px, calc(100% - 2 * var(--s-4)));
+  overflow: hidden;
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(249 115 22 / 0.12), transparent 60%),
+    radial-gradient(120% 90% at 100% 100%, rgb(139 92 246 / 0.12), transparent 60%),
+    rgb(10 10 10 / 0.94);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 40px 80px -30px #000;
+  backdrop-filter: blur(16px);
+  clip-path: inset(100% 0 0 0 round var(--r-lg));
+  transform: translateY(30px);
+  visibility: hidden;
+  transition:
+    clip-path 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0s linear 0.35s;
+}
+
+/* Wipes up from the bottom, then the content follows line by line. */
+.banner[data-open] {
+  clip-path: inset(0 0 0 0 round var(--r-lg));
+  transform: none;
+  visibility: visible;
+  transition:
+    clip-path 0.9s var(--ease-expo),
+    transform 0.9s var(--ease-expo);
+}
+
+/* A gradient line that runs across the top edge as it opens. */
+.edge {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.3s ease;
+}
+
+.banner[data-open] .edge {
+  transform: scaleX(1);
+  transition: transform 1.2s var(--ease-expo) 0.35s;
+}
+
+.head,
+.text,
+.note,
+.actions {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.banner[data-open] :is(.head, .text, .note, .actions) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease var(--d),
+    transform 0.8s var(--ease-expo) var(--d);
+}
+
+.head {
+  --d: 0.25s;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.text {
+  --d: 0.33s;
+}
+.note {
+  --d: 0.41s;
+}
+.actions {
+  --d: 0.49s;
+}
+
+.title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -6px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--tile-2);
+    color: var(--ink);
+    transform: rotate(90deg);
+  }
+}
+
+.text {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+
+.note {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.ghost,
+.primary {
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--r-pill);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    scale 0.16s var(--ease-out);
+}
+
+.ghost {
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+}
+
+.primary {
+  background: var(--ink);
+  color: #000;
+}
+
+.ghost:active,
+.primary:active {
+  scale: 0.97;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ghost:hover {
+    background: rgb(255 255 255 / 0.09);
+  }
+  .primary:hover {
+    box-shadow: 0 0 40px -6px rgb(236 72 153 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner,
+  .banner[data-open],
+  .banner :is(.head, .text, .note, .actions) {
+    transform: none;
+  }
+}

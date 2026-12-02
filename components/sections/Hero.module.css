@@ -8,7 +8,7 @@
   justify-content: center;
   gap: var(--s-6);
   min-height: 100svh;
-  padding: var(--s-24) var(--gutter) 140px;
+  padding: calc(env(safe-area-inset-top) + 110px) var(--gutter) var(--s-24);
   background: rgb(0 0 0 / 0.82);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 30px 60px -20px #000;
@@ -27,6 +27,22 @@
   background-size: 40px 40px;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 100%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 100%);
+}
+
+/* Same grid, in colour, only inside a soft circle that follows the cursor. */
+.gridLit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgb(236 72 153 / 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(139 92 246 / 0.55) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%);
+  mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
 }
 
 .glow {
@@ -53,59 +69,107 @@
   width: min(1100px, 100%);
 }
 
-.name {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  font-family: var(--font-sans);
-  font-size: 160px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+/* Text waits for the blocks, then rises word by word out of a blur. */
+.word {
+  display: inline-block;
 }
 
-.name text {
-  fill: transparent;
-  stroke-width: 2.8;
+:global(.js) .hero .word {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(18px);
 }
 
-.name .cover {
-  fill: #000;
-  stroke: none;
+:global(.js) .hero [data-built] .word {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease-out) calc(var(--i, 0) * 60ms),
+    filter 0.8s var(--ease-out) calc(var(--i, 0) * 60ms),
+    transform 1s var(--ease-expo) calc(var(--i, 0) * 60ms);
 }
 
-.base {
-  stroke: #262626;
+/* Developer · Game Developer · Minecraft Developer */
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  list-style: none;
+  margin: calc(var(--s-2) * -1) 0 0;
+  padding: 0;
 }
 
-/* Outline drawn once on load, then it stays as a soft gradient. */
-.draw {
-  stroke: url(#nameGradient);
-  stroke-opacity: 0.6;
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 1400;
-  animation: draw 3.2s var(--ease-out) 0.2s forwards;
+.roles li {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: #d4d4d4;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+}
+
+/* Main action: filled, so it's obviously the thing to press. */
+.cta.ctaMain {
+  background: var(--ink);
+  color: #000;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta.ctaMain:hover {
+    background: #fff;
+    box-shadow: 0 0 34px -6px rgb(236 72 153 / 0.6);
   }
 }
 
-.name .lit {
-  stroke: url(#nameGradient);
-  stroke-width: 7;
+/* When the name lands, the glow behind it blooms once. */
+.hero[data-ready] .glow {
+  animation:
+    bloom 1.6s var(--ease-out) both,
+    glow 7s ease-in-out 1.6s infinite alternate;
+}
+
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.hello {
+  margin-bottom: calc(var(--s-4) * -1);
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  font-weight: 600;
 }
 
 .role {
-  max-width: 34ch;
+  max-width: 46ch;
   color: var(--ink-soft);
-  font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  animation: rise 1s var(--ease-expo) 0.5s both;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
 }
+
 
 .cta {
   display: inline-flex;
@@ -119,7 +183,6 @@
   color: var(--ink);
   font-size: var(--step--1);
   font-weight: 600;
-  animation: rise 1s var(--ease-expo) 0.7s both;
   transition:
     background-color 0.2s ease,
     box-shadow 0.3s ease;
@@ -151,7 +214,7 @@
 
 .scroll {
   position: absolute;
-  bottom: 104px;
+  bottom: 40px;
   left: 50%;
   display: grid;
   place-items: center;
@@ -174,13 +237,14 @@
 }
 
 @media (max-width: 640px) {
-  .name text {
-    stroke-width: 4.4;
-  }
-  .name .lit {
-    stroke-width: 9;
-  }
   .scroll {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .hero .word {
+    filter: none;
+    transform: none;
   }
 }

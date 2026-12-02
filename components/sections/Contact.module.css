@@ -1,0 +1,236 @@
+.contact {
+  width: min(var(--page-max), 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) var(--gutter) clamp(64px, 9vw, 120px);
+}
+
+.card {
+  --spot-r: var(--r-lg);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  overflow: hidden;
+  padding: clamp(48px, 8vw, 104px) clamp(20px, 5vw, 64px) clamp(28px, 4vw, 40px);
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(170deg, #121212, #060606) padding-box,
+    linear-gradient(140deg, rgb(245 158 11 / 0.6), rgb(236 72 153 / 0.5), rgb(139 92 246 / 0.6)) border-box;
+  box-shadow: 0 50px 120px -60px rgb(236 72 153 / 0.6);
+  text-align: center;
+}
+
+/* The hero's glow, rising from the bottom and slowly drifting. */
+.aurora {
+  position: absolute;
+  left: 50%;
+  bottom: -55%;
+  z-index: -1;
+  width: min(1100px, 170%);
+  aspect-ratio: 2 / 1;
+  border-radius: var(--r-pill);
+  background:
+    radial-gradient(closest-side at 35% 50%, rgb(245 158 11 / 0.22), transparent),
+    radial-gradient(closest-side at 50% 45%, rgb(236 72 153 / 0.3), transparent),
+    radial-gradient(closest-side at 65% 50%, rgb(139 92 246 / 0.26), transparent);
+  filter: blur(10px);
+  transform: translateX(-50%);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-46%) scale(1.08);
+  }
+}
+
+/* A faint block grid, fading out towards the top. */
+.blocks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to top, #000, transparent 75%);
+  pointer-events: none;
+}
+
+.heading {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 1.4rem + 4.6vw, 5.2rem);
+  line-height: 0.95;
+}
+
+.sub {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3) var(--s-4);
+  margin-top: var(--s-3);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 56px;
+  padding: 0 var(--s-6);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #000;
+  font-size: var(--step-0);
+  font-weight: 700;
+  transition:
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.cta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* Email as the second route: a quieter pill with a lit node. */
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: 0 var(--s-5) 0 7px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.mailIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-pill);
+  background: var(--gradient);
+  box-shadow: 0 6px 20px -6px rgb(236 72 153 / 0.7);
+  color: #fff;
+}
+
+.mailIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mailText {
+  display: grid;
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mailText small {
+  color: var(--ink-mute);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--gradient);
+    color: #fff;
+    box-shadow: 0 14px 40px -8px rgb(236 72 153 / 0.75);
+  }
+  .cta:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .mail:hover {
+    background: rgb(236 72 153 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(236 72 153 / 0.5);
+  }
+}
+
+/* Socials, under a thin gradient divider. */
+.also {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-top: var(--s-6);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgb(236 72 153 / 0.4), transparent) 1;
+}
+
+.alsoLabel {
+  color: var(--ink-mute);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3) var(--s-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--r-pill);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition:
+    color 0.2s ease,
+    background-color 0.3s ease;
+}
+
+.icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: transform 0.35s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social:hover {
+    background: rgb(255 255 255 / 0.04);
+    color: var(--ink);
+  }
+  .social:hover .icon {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+}

@@ -61,3 +61,42 @@ export function useActiveSection(ids: readonly string[]) {
 
   return active;
 }
+
+/**
+ * Calls `onProgress(p)` (0..1) as the element scrolls through the viewport:
+ * 0 when its top reaches `start` (fraction of viewport height), 1 when its
+ * bottom reaches `end`. Runs once per frame at most.
+ */
+export function useScrollProgress<T extends HTMLElement>(
+  ref: RefObject<T | null>,
+  onProgress: (p: number, el: T) => void,
+  start = 0.8,
+  end = 0.5,
+) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let id = 0;
+    const update = () => {
+      id = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const from = vh * start; // top at this line → 0
+      const to = vh * end - r.height; // bottom at the end line → 1
+      const p = Math.min(1, Math.max(0, (from - r.top) / (from - to)));
+      onProgress(p, el);
+    };
+    const schedule = () => {
+      if (!id) id = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(id);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, start, end]);
+}

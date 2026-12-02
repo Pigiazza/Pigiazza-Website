@@ -1,0 +1,139 @@
+/* Sits on top of the document (not the viewport), so boxes stay glued to their elements. */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* A multiplayer cursor with its name tag. */
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.cursor svg {
+  display: block;
+  width: 20px;
+  height: 24px;
+  margin: -3px 0 0 -3px; /* the tip of the arrow is the exact point */
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.55));
+  transform-origin: 4px 3px;
+}
+
+.tag {
+  position: absolute;
+  top: 20px;
+  left: 14px;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1.5px rgb(255 255 255 / 0.9),
+    0 6px 14px -4px rgb(0 0 0 / 0.6);
+}
+
+/* Selection box: square corners, thin line, a hint of fill. */
+.frame {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 6%, transparent);
+  opacity: 0;
+}
+
+/* Element tag above the top-left corner. */
+.label {
+  position: absolute;
+  bottom: 100%;
+  left: -1.5px;
+  margin-bottom: 5px;
+  padding: 2px 6px;
+  background: var(--c);
+  color: #0a0a0a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tight .label {
+  top: -1.5px;
+  bottom: auto;
+  margin: 0;
+}
+
+/* Width × height under the box. */
+.size {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding: 2px 6px;
+  background: var(--c);
+  color: #0a0a0a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+
+/* Corner handles: white squares with a coloured edge. */
+.frame i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--c);
+  background: #fff;
+}
+
+.frame i:nth-of-type(1) {
+  top: -5px;
+  left: -5px;
+}
+
+.frame i:nth-of-type(2) {
+  top: -5px;
+  right: -5px;
+}
+
+.frame i:nth-of-type(3) {
+  bottom: -5px;
+  left: -5px;
+}
+
+.frame i:nth-of-type(4) {
+  right: -5px;
+  bottom: -5px;
+}
+
+/* Click ring under the cursor tip. */
+.ripple {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--c);
+  border-radius: var(--r-pill);
+  opacity: 0;
+}
+
+/* Cursors forming a stat icon: outline in a deeper tone of the fill, no white rim. */
+.swarming svg path {
+  stroke: color-mix(in srgb, currentColor 70%, #000);
+  transition: stroke 0.3s ease;
+}

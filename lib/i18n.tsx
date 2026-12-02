@@ -1,18 +1,30 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import de from '@/messages/de';
 import en from '@/messages/en';
+import es from '@/messages/es';
+import fr from '@/messages/fr';
 import it from '@/messages/it';
 import type { Messages } from '@/messages/types';
 
-export type Lang = 'en' | 'it';
+export const LANGS = [
+  { code: 'en', name: 'English' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'es', name: 'Español' },
+  { code: 'fr', name: 'Français' },
+  { code: 'de', name: 'Deutsch' },
+] as const;
+export type Lang = (typeof LANGS)[number]['code'];
+const isLang = (v: string | null): v is Lang => LANGS.some((l) => l.code === v);
 export const LANG_KEY = 'lang';
 
-const dictionaries: Record<Lang, Messages> = { en, it };
+const dictionaries: Record<Lang, Messages> = { en, it, es, fr, de };
 
 export function resolveLang(stored: string | null, navigatorLang: string): Lang {
-  if (stored === 'en' || stored === 'it') return stored;
-  return navigatorLang.toLowerCase().startsWith('it') ? 'it' : 'en';
+  if (isLang(stored)) return stored;
+  const base = navigatorLang.toLowerCase().slice(0, 2);
+  return isLang(base) ? base : 'en';
 }
 
 const I18nContext = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: Messages }>({

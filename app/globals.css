@@ -17,6 +17,7 @@
   --s-24: 96px;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
   --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
   --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.5rem);
@@ -185,3 +186,99 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Intro: pieces of the page stay hidden until their wireframe box is drawn (BuildIntro pops them in). */
+.js [data-build]:not([data-built]) {
+  opacity: 0;
+}
+
+/* Section titles: tall condensed caps. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+/* Cursor spotlight on cards (see useSpotlight): a glowing rim plus a faint wash under the pointer. */
+[data-spot] {
+  position: relative;
+}
+
+[data-spot]::before,
+[data-spot]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--spot-r, var(--r-lg));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+[data-spot]::before {
+  background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgb(255 255 255 / 0.05), transparent 60%);
+}
+
+[data-spot]::after {
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--mx, -999px) var(--my, -999px),
+    rgb(236 72 153 / 0.85),
+    rgb(139 92 246 / 0.45) 40%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-spot]:hover::before,
+  [data-spot]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Titles split into words (SplitWords): each word rises out of its own mask. */
+.sw {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: bottom;
+}
+
+.sw > span {
+  display: inline-block;
+}
+
+.js [data-reveal] .sw > span,
+.js [data-reveal-words] .sw > span {
+  transform: translateY(110%) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1s var(--ease-expo) calc(var(--rd, 0s) + var(--w) * 80ms);
+}
+
+.js [data-shown] .sw > span {
+  transform: none;
+}
+
+/* A title that reveals by words doesn't also slide as a block. */
+.js [data-reveal='words'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .sw > span {
+    transform: none;
+  }
+}
+

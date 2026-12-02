@@ -1,5 +1,7 @@
 import { FIVERR_PROFILE } from './services';
 
+export const EMAIL = 'support@pigiazza.com';
+
 export type Social = { name: 'Fiverr' | 'GitHub' | 'Modrinth' | 'Ko-fi'; href: string; icon: string };
 
 export const socials: Social[] = [

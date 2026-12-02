@@ -1,6 +1,6 @@
 import en from '@/messages/en';
 import { FIVERR_PROFILE, services } from './services';
-import { socials } from './socials';
+import { EMAIL, socials } from './socials';
 
 const SITE = 'https://pigiazza.com/';
 
@@ -14,6 +14,7 @@ export function buildJsonLd() {
         name: 'Tommaso',
         alternateName: 'Pigiazza',
         url: SITE,
+        email: EMAIL,
         sameAs: socials.map((s) => s.href),
       },
       {
@@ -22,6 +23,7 @@ export function buildJsonLd() {
         url: SITE,
         provider: { '@id': `${SITE}#person` },
         areaServed: 'Worldwide',
+        email: EMAIL,
         sameAs: FIVERR_PROFILE,
         hasOfferCatalog: {
           '@type': 'OfferCatalog',

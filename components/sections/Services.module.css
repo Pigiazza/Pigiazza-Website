@@ -1,16 +1,16 @@
 .services {
-  width: min(1000px, 100%);
+  width: min(var(--page-max), 100%);
   margin: 0 auto;
-  padding: clamp(96px, 14vw, 180px) var(--gutter) clamp(56px, 8vw, 96px);
+  padding: clamp(56px, 8vw, 96px) var(--gutter) clamp(56px, 8vw, 120px);
 }
 
 .head {
-  max-width: 44ch;
-  margin-bottom: clamp(32px, 5vw, 56px);
+  max-width: 46ch;
+  margin-bottom: clamp(28px, 4vw, 48px);
 }
 
 .heading {
-  font-size: var(--step-2);
+  font-size: var(--step-3);
 }
 
 .sub {
@@ -18,158 +18,214 @@
   color: var(--ink-soft);
 }
 
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
+.layout {
+  display: grid;
+  gap: var(--s-4);
 }
 
-.row {
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* The list of services: a scrolling row on phones, a column on desktop. */
+.menu {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 8px var(--gutter);
+  scrollbar-width: none;
+}
+
+.menu::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .menu {
+    position: sticky;
+    top: 96px;
+    flex-direction: column;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  flex: none;
+  min-height: 56px;
+  padding: 7px 15px 7px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: left;
+  background-clip: padding-box;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    background: rgb(255 255 255 / 0.03);
+    color: var(--ink);
+  }
+}
+
+.option[aria-selected='true'] {
+  background:
+    radial-gradient(120% 140% at 0% 50%, rgb(236 72 153 / 0.14), transparent 60%) padding-box,
+    linear-gradient(#0c0c0c, #0c0c0c) padding-box,
+    linear-gradient(140deg, rgb(245 158 11 / 0.6), rgb(236 72 153 / 0.5), rgb(139 92 246 / 0.6)) border-box;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    0 12px 30px -18px rgb(236 72 153 / 0.6);
+  border: 1px solid transparent;
+  color: var(--ink);
+}
+
+.option[aria-selected='true'] .optFrom {
+  color: #f9a8d4;
+}
+
+/* Same as the nodes in "How an order works": a ring that fills with the gradient. */
+.optIcon {
   position: relative;
-  isolation: isolate;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  color: var(--ink-soft);
+  transition:
+    color 0.4s ease,
+    box-shadow 0.5s ease,
+    transform 0.6s var(--ease-expo);
 }
 
-/* Soft light that sweeps in from the left on hover and stays while open. */
-.row::before {
+.optIcon::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgb(236 72 153 / 0.07), rgb(139 92 246 / 0.04) 45%, transparent 80%);
+  border-radius: var(--r-pill);
+  background: var(--gradient);
   opacity: 0;
-  transform: scaleX(0.6);
-  transform-origin: left;
+  transform: scale(0.6);
   transition:
-    opacity 0.6s var(--ease-soft),
-    transform 0.9s var(--ease-expo);
+    opacity 0.4s ease,
+    transform 0.6s var(--ease-expo);
 }
 
-.row:hover::before,
-.row[data-open='true']::before {
+.optIcon svg {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover .optIcon {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px rgb(236 72 153 / 0.5);
+  }
+}
+
+.option[aria-selected='true'] .optIcon {
+  color: #fff;
+  box-shadow:
+    0 0 0 5px rgb(236 72 153 / 0.14),
+    0 8px 24px -6px rgb(236 72 153 / 0.6);
+}
+
+.option[aria-selected='true'] .optIcon::before {
   opacity: 1;
   transform: none;
 }
 
-.rowHead {
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: clamp(14px, 2.5vw, 28px);
-  width: 100%;
-  padding: clamp(20px, 3vw, 30px) clamp(4px, 1.5vw, 16px);
-  border: 0;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-
-.icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-sm);
-  background: var(--tile);
-  box-shadow: 0 0 0 1px var(--line);
-  color: var(--ink-soft);
-  transition:
-    color 0.5s var(--ease-soft),
-    background-color 0.5s var(--ease-soft),
-    transform 0.8s var(--ease-expo);
-}
-
-.icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.rowHead:hover .icon,
-.row[data-open='true'] .icon {
-  color: var(--ink);
-  background: var(--tile-2);
+.option[aria-selected='true'] .optIcon svg {
   transform: rotate(-8deg) scale(1.06);
 }
 
-.titles {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  transition: transform 0.8s var(--ease-expo);
-}
-
-.rowHead:hover .titles {
-  transform: translateX(6px);
-}
-
-.title {
-  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
+.optTitle {
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
 }
 
-.lead {
-  color: var(--ink-soft);
+.optFrom {
+  padding-left: var(--s-3);
+  color: var(--ink-mute);
   font-size: var(--step--1);
-  line-height: 1.55;
-}
-
-.from {
-  color: var(--ink-soft);
-  font-size: var(--step--1);
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.toggle {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-pill);
-  box-shadow: 0 0 0 1px var(--line-strong);
-  color: var(--ink-soft);
-  transition:
-    transform 0.7s var(--ease-expo),
-    background-color 0.5s var(--ease-soft),
-    color 0.5s var(--ease-soft);
-}
-
-.toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-.row[data-open='true'] .toggle {
-  background: var(--ink);
-  color: #000;
-  transform: rotate(135deg);
-}
-
-/* Height animates through grid rows, so it opens to its natural size. */
 .panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.75s var(--ease-expo);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(160deg, #111, #070707) padding-box,
+    linear-gradient(140deg, rgb(245 158 11 / 0.35), rgb(255 255 255 / 0.06) 40%, rgb(139 92 246 / 0.35)) border-box;
 }
 
-.row[data-open='true'] .panel {
-  grid-template-rows: 1fr;
+/* The hero's glow, softly behind the packages. */
+.panel::before {
+  content: '';
+  position: absolute;
+  right: -15%;
+  top: -40%;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: var(--r-pill);
+  background: radial-gradient(closest-side, rgb(236 72 153 / 0.16), rgb(139 92 246 / 0.08) 55%, transparent);
+  pointer-events: none;
 }
 
+/* Switching service: the new content rises in. */
 .panelInner {
   display: grid;
   gap: var(--s-5);
-  min-height: 0;
-  overflow: hidden;
-  padding: 0 clamp(4px, 1.5vw, 16px);
+  padding: clamp(20px, 3vw, 36px);
 }
 
-.row[data-open='true'] .panelInner {
-  padding-bottom: clamp(24px, 3vw, 32px);
+.panelHead,
+.order {
+  animation: rise 0.6s var(--ease-expo) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.lead {
+  max-width: 60ch;
+  margin: var(--s-2) 0 0;
+  color: var(--ink-soft);
 }
 
 .pkgs {
@@ -182,89 +238,137 @@
 
 @media (min-width: 720px) {
   .pkgs {
-    grid-template-columns: repeat(3, 1fr);
-    padding-left: calc(48px + clamp(14px, 2.5vw, 28px));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .pkg {
+  --spot-r: var(--r-md);
   display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: var(--s-2);
   padding: var(--s-5);
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: linear-gradient(160deg, #141414, #0a0a0a);
-  box-shadow: 0 0 0 1px var(--line);
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.35s ease,
-    transform 0.5s var(--ease-expo),
-    box-shadow 0.5s var(--ease-soft);
+  background: var(--surface);
+  animation: rise 0.6s var(--ease-expo) both;
+  animation-delay: calc(0.06s + var(--j) * 0.06s);
 }
 
-.row[data-open='true'] .pkg {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.7s var(--ease-soft) calc(0.12s + var(--j) * 0.07s),
-    transform 0.9s var(--ease-expo) calc(0.12s + var(--j) * 0.07s),
-    box-shadow 0.5s var(--ease-soft);
+/* The package most people pick gets the thin gradient edge. */
+.pkg {
+  transition: border-color 0.4s ease, box-shadow 0.5s var(--ease-soft);
 }
 
-.pkg:hover {
-  box-shadow: 0 0 0 1px var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .pkg:hover {
+    border-color: rgb(236 72 153 / 0.4);
+    box-shadow: 0 24px 50px -30px rgb(236 72 153 / 0.5);
+  }
 }
 
-/* The package most people pick gets a thin gradient edge instead of a label. */
-.pkg[data-featured='true'] {
+.pkg[data-featured] {
+  border-color: transparent;
   background:
-    linear-gradient(160deg, #161616, #0b0b0b) padding-box,
-    linear-gradient(140deg, rgb(245 158 11 / 0.55), rgb(236 72 153 / 0.45), rgb(139 92 246 / 0.55)) border-box;
-  border: 1px solid transparent;
-  box-shadow: 0 24px 50px -30px rgb(236 72 153 / 0.45);
+    radial-gradient(120% 70% at 50% 0%, rgb(236 72 153 / 0.12), transparent 70%) padding-box,
+    linear-gradient(160deg, #141414, #0b0b0b) padding-box,
+    linear-gradient(140deg, rgb(245 158 11 / 0.6), rgb(236 72 153 / 0.5), rgb(139 92 246 / 0.6)) border-box;
+  box-shadow: 0 30px 60px -34px rgb(236 72 153 / 0.6);
 }
 
 .tier {
-  color: var(--ink-soft);
-  font-size: var(--step--1);
-  font-weight: 600;
+  color: var(--g1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .price {
-  display: flex;
-  align-items: flex-start;
-  gap: 2px;
-  margin-bottom: var(--s-2);
-  font-size: clamp(2rem, 1.7rem + 1.2vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.8rem + 1.4vw, 2.8rem);
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .price small {
-  margin-top: 0.2em;
-  color: var(--ink-mute);
+  margin-right: 2px;
+  color: var(--g3);
   font-size: 0.5em;
+  vertical-align: 0.7em;
 }
 
-.fact {
-  display: grid;
-  grid-template-columns: 16px 1fr auto;
-  align-items: center;
-  gap: var(--s-2);
-  color: var(--ink-mute);
+.pkgName {
+  margin-top: var(--s-1);
+  color: var(--ink);
   font-size: var(--step--1);
 }
 
-.fact svg {
-  width: 15px;
-  height: 15px;
+.pkgDesc {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  line-height: 1.55;
 }
 
-.fact strong {
-  color: #d4d4d4;
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.facts svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--g3);
+}
+
+.examples {
+  display: grid;
+  gap: var(--s-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 720px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.examples li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: linear-gradient(90deg, rgb(236 72 153 / 0.07), transparent 70%), var(--surface);
+  box-shadow: inset 0 0 0 1px rgb(236 72 153 / 0.18);
+  color: var(--ink);
+  font-size: var(--step--1);
   font-weight: 600;
+  animation: rise 0.6s var(--ease-expo) both;
+  animation-delay: calc(0.06s + var(--j) * 0.05s);
+}
+
+.examples svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--g3);
 }
 
 .order {
@@ -272,97 +376,47 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  min-height: 42px;
+  min-height: 46px;
   padding: 0 var(--s-5);
   border-radius: var(--r-pill);
   background: var(--ink);
   color: #000;
-  font-size: var(--step--1);
   font-weight: 700;
   transition:
-    transform 0.5s var(--ease-expo),
-    box-shadow 0.5s var(--ease-soft);
-}
-
-@media (min-width: 720px) {
-  .order {
-    margin-left: calc(48px + clamp(14px, 2.5vw, 28px));
-  }
+    box-shadow 0.3s ease,
+    color 0.3s ease;
 }
 
 .order svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.5s var(--ease-expo);
+  width: 17px;
+  height: 17px;
+  transition: transform 0.3s var(--ease-out);
 }
 
-.order:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgb(255 255 255 / 0.35);
-}
-
-.order:hover svg {
-  transform: translate(2px, -2px);
-}
-
-.more {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  margin-top: var(--s-8);
-  color: var(--ink-soft);
-  font-size: var(--step--1);
-}
-
-.more strong {
-  color: var(--ink);
-}
-
-.more svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  transition: transform 0.6s var(--ease-expo);
-}
-
-.more:hover svg {
-  transform: translateX(6px);
-}
-
-@media (max-width: 640px) {
-  .rowHead {
-    grid-template-columns: auto 1fr auto;
-    row-gap: var(--s-1);
+@media (hover: hover) and (pointer: fine) {
+  .order:hover {
+    background: var(--gradient);
+    color: #fff;
+    box-shadow: 0 12px 34px -8px rgb(236 72 153 / 0.7);
   }
-  .from {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .toggle {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
-  .icon {
-    align-self: start;
+  .order:hover svg {
+    transform: translate(2px, -2px);
   }
 }
 
-/* Phones: each package becomes a compact row, price on the right. */
-@media (max-width: 719px) {
-  .pkg {
-    grid-template-columns: 1fr auto;
-    column-gap: var(--s-4);
-    row-gap: 2px;
-    padding: var(--s-4);
+@media (prefers-reduced-motion: reduce) {
+  .panelHead,
+  .order,
+  .pkg,
+  .examples li {
+    animation: none;
   }
-  .price {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-    margin: 0;
-  }
-  .fact {
-    grid-column: 1;
-  }
+}
+
+.pkg:nth-child(2) .tier {
+  color: var(--g3);
+}
+
+.pkg:nth-child(3) .tier {
+  color: var(--g4);
 }

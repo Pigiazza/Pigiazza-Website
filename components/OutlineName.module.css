@@ -1,0 +1,54 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.text {
+  font-family: var(--font-sans);
+  font-size: 200px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  /* Stroke first, then a dark fill on top: it hides the inner half of the line
+     and the overlapping contours inside letters like A, so only the outline shows. */
+  fill: #030303;
+  stroke: url(#name-stroke);
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+/* Hidden outline until the intro reaches the name. */
+.text tspan {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+}
+
+.svg[data-play] tspan {
+  animation: draw 1.4s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 90ms) forwards;
+}
+
+/* Spotlight layer: a thick gradient border that fades in once the name is drawn. */
+.lit {
+  fill: none;
+  stroke-width: 9px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.svg[data-drawn] .lit {
+  opacity: 1;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text tspan {
+    stroke-dashoffset: 0;
+  }
+}

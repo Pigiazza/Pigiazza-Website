@@ -1,0 +1,202 @@
+.faq {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  width: min(var(--page-max), 100%);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 110px) var(--gutter);
+}
+
+@media (min-width: 960px) {
+  .faq {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.side {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--step-3);
+}
+
+.sub {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Questions: numbered rows; the open one gets the gradient edge and glow. */
+.list {
+  display: grid;
+  gap: var(--s-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, #101010, #080808);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.5s var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:not([data-open]):hover {
+    border-color: rgb(236 72 153 / 0.35);
+  }
+}
+
+.item[data-open] {
+  border-color: transparent;
+  background:
+    radial-gradient(100% 120% at 0% 0%, rgb(236 72 153 / 0.1), transparent 60%) padding-box,
+    linear-gradient(160deg, #121212, #080808) padding-box,
+    linear-gradient(140deg, rgb(245 158 11 / 0.55), rgb(236 72 153 / 0.45), rgb(139 92 246 / 0.55)) border-box;
+  box-shadow: 0 30px 60px -36px rgb(236 72 153 / 0.55);
+}
+
+.q {
+  margin: 0;
+  font-size: var(--step-0);
+}
+
+.q button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--s-4) var(--s-5);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.num {
+  color: var(--ink-mute);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 400;
+  transition: color 0.4s ease;
+}
+
+.item[data-open] .num {
+  color: var(--g3);
+}
+
+.qText {
+  font-size: var(--step-0);
+}
+
+/* The toggle is a ring that fills with the gradient, like the order steps. */
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  color: var(--ink-soft);
+  transition:
+    color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+.toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  background: var(--gradient);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ease-expo);
+}
+
+.toggle svg {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.item[data-open] .toggle {
+  color: #fff;
+  box-shadow: 0 6px 20px -6px rgb(236 72 153 / 0.7);
+}
+
+.item[data-open] .toggle::before {
+  opacity: 1;
+  transform: none;
+}
+
+.item[data-open] .toggle svg {
+  transform: rotate(135deg);
+}
+
+/* grid-template-rows 0fr -> 1fr: height animates without measuring. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-expo);
+}
+
+.item[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panel p {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 var(--s-5) 0 calc(var(--s-5) + 2.4ch + var(--s-4));
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s var(--ease-out),
+    padding 0.5s var(--ease-expo);
+}
+
+.item[data-open] .panel p {
+  padding-bottom: var(--s-5);
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s, 0.1s, 0s;
+}
+
+@media (max-width: 520px) {
+  .panel p {
+    padding-left: var(--s-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel p,
+  .toggle svg {
+    transition: none;
+  }
+}

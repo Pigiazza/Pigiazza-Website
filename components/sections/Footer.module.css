@@ -6,7 +6,7 @@
   gap: var(--s-4);
   width: min(var(--page-max), 100%);
   margin: 0 auto;
-  padding: var(--s-8) var(--gutter) calc(env(safe-area-inset-bottom) + 112px);
+  padding: var(--s-8) var(--gutter) calc(env(safe-area-inset-bottom) + var(--s-10));
   border-top: 1px solid var(--line);
 }
 
@@ -24,22 +24,35 @@
   transition: transform 0.35s var(--ease-out);
 }
 
-.social img {
+.icon {
+  display: block;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-sm);
-  filter: grayscale(1) brightness(1.1);
-  opacity: 0.75;
-  transition:
-    filter 0.25s ease,
-    opacity 0.25s ease;
 }
 
-.social:hover {
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .social:hover {
+    transform: translateY(-3px) rotate(-4deg);
+  }
 }
 
-.social:hover img {
-  filter: none;
-  opacity: 1;
+.mail {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mail:hover {
+    color: var(--ink);
+  }
 }
 
 .made {
