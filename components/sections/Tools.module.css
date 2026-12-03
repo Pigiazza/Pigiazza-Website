@@ -241,3 +241,35 @@
     font-size: 0.7rem;
   }
 }
+
+/* Phones: the four panels become a swipe row instead of a tall stack. */
+@media (max-width: 719px) {
+  .groups {
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) var(--s-4);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .groups::-webkit-scrollbar {
+    display: none;
+  }
+  .group {
+    scroll-snap-align: start;
+  }
+  .tools {
+    padding-block: clamp(56px, 12vw, 96px);
+  }
+}
+
+/* Phones: no counts, no subtitle. */
+@media (max-width: 719px) {
+  .count,
+  .sub {
+    display: none;
+  }
+}

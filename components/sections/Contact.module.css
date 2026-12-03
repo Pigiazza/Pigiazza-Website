@@ -234,3 +234,29 @@
     animation: none;
   }
 }
+
+/* Phones: full-width buttons, socials in a 2×2 grid. */
+@media (max-width: 560px) {
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .cta,
+  .mail {
+    width: 100%;
+    justify-content: center;
+  }
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--s-2);
+  }
+  .social {
+    width: 100%;
+    justify-content: flex-start;
+    background: rgb(255 255 255 / 0.03);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+}

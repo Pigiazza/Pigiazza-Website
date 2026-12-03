@@ -81,3 +81,10 @@
     transform: scale(1.25);
   }
 }
+
+/* Phones: the socials are already in the contact block just above. */
+@media (max-width: 560px) {
+  .socials {
+    display: none;
+  }
+}

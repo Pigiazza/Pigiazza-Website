@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { INTRO_DONE } from '@/lib/consent';
 import styles from './Stats.module.css';
 
 const STAR = 'M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.56l-5.9 3.1 1.13-6.57-4.78-4.65 6.6-.96z';
@@ -58,6 +59,17 @@ export function Stats() {
       timers.forEach(clearTimeout);
     };
   }, []);
+
+  // Once all three have played (the clock is the longest, 2s), the intro is really over.
+  const allRun = run.every(Boolean);
+  useEffect(() => {
+    if (!allRun) return;
+    const id = window.setTimeout(() => {
+      document.documentElement.setAttribute('data-intro-done', '');
+      dispatchEvent(new Event(INTRO_DONE));
+    }, 2200);
+    return () => clearTimeout(id);
+  }, [allRun]);
 
   // Idle life once the numbers are in: now and then one star (never the same twice
   // in a row) turns on itself, and the coin flips like it did in the intro.

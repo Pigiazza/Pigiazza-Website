@@ -420,3 +420,35 @@
 .pkg:nth-child(3) .tier {
   color: var(--g4);
 }
+
+/* Phones: the three packages side by side in a swipe row, Standard first in view. */
+@media (max-width: 719px) {
+  .pkgs {
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin: 0 calc(clamp(20px, 3vw, 36px) * -1);
+    padding: 4px clamp(20px, 3vw, 36px) var(--s-3);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(20px, 3vw, 36px);
+    scrollbar-width: none;
+  }
+  .pkgs::-webkit-scrollbar {
+    display: none;
+  }
+  .pkg {
+    scroll-snap-align: start;
+  }
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .examples li {
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+  .order {
+    justify-self: stretch;
+    justify-content: center;
+  }
+}

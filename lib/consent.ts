@@ -5,6 +5,9 @@ export const CONSENT_OPEN = 'cookie-consent:open';
 /** Fired once the intro is over and the hero name has drawn itself. */
 export const HERO_DONE = 'pigiazza:hero-done';
 
+/** Fired once the hero stats (stars, coin, clock) have finished their intro animation. */
+export const INTRO_DONE = 'pigiazza:intro-done';
+
 export type Consent = 'granted' | 'denied';
 
 export function readConsent(): Consent | null {

@@ -200,3 +200,34 @@
     transition: none;
   }
 }
+
+/* Phones: tighter rows so all six questions fit in about one screen. */
+@media (max-width: 560px) {
+  .list {
+    gap: var(--s-2);
+  }
+  .q button {
+    min-height: 56px;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+  }
+  .qText {
+    font-size: var(--step--1);
+  }
+  .num {
+    font-size: var(--step-0);
+  }
+  .toggle {
+    width: 30px;
+    height: 30px;
+  }
+  .panel p {
+    padding-inline: var(--s-4);
+  }
+}
+
+@media (max-width: 560px) {
+  .sub {
+    display: none;
+  }
+}

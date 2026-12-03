@@ -659,3 +659,79 @@
     display: none;
   }
 }
+
+/* Phones: client projects become a row you swipe, the next one peeking in. */
+@media (max-width: 699px) {
+  .cards {
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) var(--s-4);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .card {
+    scroll-snap-align: start;
+  }
+}
+
+/* Phones: a tighter game card. */
+@media (max-width: 699px) {
+  .gameBody {
+    gap: var(--s-3);
+    padding: var(--s-5);
+  }
+  .gameLogo {
+    width: 190px;
+  }
+  .gameText {
+    font-size: var(--step--1);
+  }
+  .cta {
+    justify-self: stretch;
+    justify-content: center;
+    margin-top: 0;
+  }
+}
+
+/* Phones: no photo captions, the small stage has no room for them. */
+@media (max-width: 699px) {
+  .caption {
+    display: none;
+  }
+}
+
+/* Phones: no "my game" badge, and the thumbnails turn into story-style bars along the top. */
+@media (max-width: 699px) {
+  .eyebrow {
+    display: none;
+  }
+  .thumbs {
+    top: 10px;
+    bottom: auto;
+    left: 10px;
+    right: 10px;
+    gap: 4px;
+  }
+  .thumb,
+  .thumb[aria-pressed='true'] {
+    aspect-ratio: auto;
+    height: 3px;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.3);
+    box-shadow: none;
+    opacity: 1;
+  }
+  .thumb img {
+    display: none;
+  }
+  .progress {
+    height: 100%;
+  }
+}
