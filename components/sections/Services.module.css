@@ -4,9 +4,39 @@
   padding: clamp(56px, 8vw, 96px) var(--gutter) clamp(56px, 8vw, 120px);
 }
 
+/* Title on the left, service picker on the right, like "Client work". */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  margin-bottom: clamp(20px, 3vw, 28px);
+}
+
 .head {
   max-width: 46ch;
-  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* From tablet width up the picker never drops under the title: the text column shrinks instead. */
+@media (min-width: 760px) {
+  .top {
+    flex-wrap: nowrap;
+  }
+  .head {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .tabsWrap {
+    flex: none;
+  }
+}
+
+/* Narrower screens: labels only, to leave the title room. */
+@media (max-width: 1023px) {
+  .tab svg {
+    display: none;
+  }
 }
 
 .heading {
@@ -25,9 +55,8 @@
 
 /* Service picker: the same sliding gradient pill as the project filters. */
 .tabsWrap {
+  max-width: 100%;
   overflow-x: auto;
-  margin: -6px calc(var(--gutter) * -1);
-  padding: 6px var(--gutter);
   scrollbar-width: none;
 }
 
@@ -101,6 +130,10 @@
 
 /* Phones: text only, so all five fit on one line. */
 @media (max-width: 560px) {
+  .tabsWrap {
+    margin: -6px calc(var(--gutter) * -1);
+    padding: 6px var(--gutter);
+  }
   .tab {
     padding: 0 11px;
   }

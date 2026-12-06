@@ -41,14 +41,13 @@ export function Services() {
 
   return (
     <section id="services" className={styles.services}>
-      <header className={styles.head} data-reveal>
-        <h2 className={`${styles.heading} display`}>
-          <SplitWords text={t.services.heading} />
-        </h2>
-        <p className={styles.sub}>{t.services.sub}</p>
-      </header>
-
-      <div className={styles.layout} data-reveal>
+      <div className={styles.top} data-reveal>
+        <header className={styles.head}>
+          <h2 className={`${styles.heading} display`}>
+            <SplitWords text={t.services.heading} />
+          </h2>
+          <p className={styles.sub}>{t.services.sub}</p>
+        </header>
         <div className={styles.tabsWrap}>
           <div ref={tabsRef} className={styles.tabs} role="tablist" aria-label={t.services.pick}>
             <span className={styles.pill} aria-hidden="true" />
@@ -69,7 +68,9 @@ export function Services() {
             ))}
           </div>
         </div>
+      </div>
 
+      <div className={styles.layout} data-reveal>
         <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${picked}`} className={styles.panel}>
           <div className={styles.panelInner} key={picked}>
             {service ? (

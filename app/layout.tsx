@@ -11,7 +11,7 @@ const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton
 
 const title = 'Pigiazza — Minecraft Mod, Plugin, Addon & Porting Commissions';
 const description =
-  'Custom Minecraft mods, plugins, addons and version ports on commission via Fiverr. Clear packages from $15, 5-star reviews.';
+  'Custom Minecraft mods, plugins, addons and version ports made to order by Pigiazza. Fabric, Forge, NeoForge and Paper, plus addons for mods like Create. Packages from $15 on Fiverr, 5.0-star reviews, delivery from 3 hours.';
 
 const GTAG_ID = 'GTM-PGWNV5LX';
 
@@ -21,22 +21,63 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 try{if(localStorage.getItem('${CONSENT_KEY}')==='granted')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}
 gtag('js',new Date());`;
 
-export const viewport = { themeColor: '#000000' };
+export const viewport = { themeColor: '#000000', colorScheme: 'dark' as const };
+
+const ogImage = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'Pigiazza: custom Minecraft mods, plugins, addons and ports. 5.0 stars on Fiverr, from $15.',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pigiazza.com'),
   title,
   description,
+  applicationName: 'Pigiazza',
+  authors: [{ name: 'Tommaso (Pigiazza)', url: 'https://pigiazza.com' }],
+  creator: 'Pigiazza',
+  publisher: 'Pigiazza',
+  keywords: [
+    'Minecraft mod commission',
+    'custom Minecraft mod',
+    'Minecraft plugin developer',
+    'Spigot plugin',
+    'Paper plugin',
+    'Create addon',
+    'Fabric mod',
+    'Forge mod',
+    'NeoForge mod',
+    'Minecraft mod port',
+    'Fabric to Forge port',
+    'Minecraft developer for hire',
+    'Fiverr Minecraft',
+  ],
+  category: 'technology',
   alternates: { canonical: '/' },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
   openGraph: {
     type: 'website',
     url: 'https://pigiazza.com/',
+    siteName: 'Pigiazza',
+    locale: 'en_US',
     title,
     description,
-    images: ['/projects/create-raw.webp'],
+    images: [ogImage],
   },
-  twitter: { card: 'summary' },
-  icons: { icon: '/profile-icon.png', apple: '/profile-icon.png' },
+  twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  formatDetection: { email: false, telephone: false, address: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -28,8 +28,16 @@ describe('buildJsonLd', () => {
     for (const o of offers) expect(o.priceCurrency).toBe('USD');
   });
 
+  it('answers every FAQ question', () => {
+    const faq = graph.find((n) => n['@type'] === 'FAQPage')!;
+    expect(faq.mainEntity.length).toBeGreaterThan(0);
+    for (const q of faq.mainEntity) expect(q.acceptedAnswer.text).toBeTruthy();
+  });
+
   it('has no Porch Pirates or review data', () => {
     const json = JSON.stringify(buildJsonLd());
-    expect(json).not.toMatch(/Porch|Bramble|Review|AggregateRating/i);
+    expect(json).not.toMatch(/Porch|Bramble/i);
+    // FAQ answers may mention reviews in prose; what must never appear is review markup.
+    expect(json).not.toMatch(/"@type":"(Review|AggregateRating)"|"(review|aggregateRating)":/);
   });
 });
