@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Clock, RotateCcw, Sparkles } from 'lucide-react';
 import { SERVICE_ICONS } from '../serviceIcons';
 import { SplitWords } from '../SplitWords';
@@ -11,22 +11,33 @@ import styles from './Services.module.css';
 const TIER_LABEL = { basic: 'Basic', standard: 'Standard', premium: 'Premium' } as const;
 type Pick = ServiceId | 'custom';
 
-/** One service at a time: the list on the left, its three packages on the right. */
+/** One service at a time: pill tabs on top (like the project filters), its three packages below. */
 export function Services() {
   const { t } = useI18n();
   const [picked, setPicked] = useState<Pick>('mod');
   const service = services.find((s) => s.id === picked);
   const c = t.services.custom;
 
-  const options: { id: Pick; title: string; from: string; Icon: typeof Sparkles }[] = [
-    ...services.map((s) => ({
-      id: s.id,
-      title: t.services.items[s.id].title,
-      from: t.services.from.replace('{n}', String(s.packages[0].priceUsd)),
-      Icon: SERVICE_ICONS[s.id],
-    })),
-    { id: 'custom', title: c.title, from: c.quote, Icon: Sparkles },
+  const options: { id: Pick; title: string; Icon: typeof Sparkles }[] = [
+    ...services.map((s) => ({ id: s.id, title: t.services.items[s.id].title, Icon: SERVICE_ICONS[s.id] })),
+    { id: 'custom', title: c.title, Icon: Sparkles },
   ];
+
+  // The gradient pill slides under the selected tab.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    const btn = tabs?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!tabs || !btn) return;
+    const place = () => {
+      tabs.style.setProperty('--px', `${btn.offsetLeft}px`);
+      tabs.style.setProperty('--pw', `${btn.offsetWidth}px`);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(tabs);
+    return () => ro.disconnect();
+  }, [picked, t]);
 
   return (
     <section id="services" className={styles.services}>
@@ -38,25 +49,25 @@ export function Services() {
       </header>
 
       <div className={styles.layout} data-reveal>
-        <div className={styles.menu} role="tablist" aria-label={t.services.pick}>
-          {options.map(({ id, title, from, Icon }) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              id={`svc-tab-${id}`}
-              aria-selected={picked === id}
-              aria-controls="svc-panel"
-              className={styles.option}
-              onClick={() => setPicked(id)}
-            >
-              <span className={styles.optIcon}>
+        <div className={styles.tabsWrap}>
+          <div ref={tabsRef} className={styles.tabs} role="tablist" aria-label={t.services.pick}>
+            <span className={styles.pill} aria-hidden="true" />
+            {options.map(({ id, title, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`svc-tab-${id}`}
+                aria-selected={picked === id}
+                aria-controls="svc-panel"
+                className={styles.tab}
+                onClick={() => setPicked(id)}
+              >
                 <Icon aria-hidden="true" />
-              </span>
-              <span className={styles.optTitle}>{title}</span>
-              <span className={styles.optFrom}>{from}</span>
-            </button>
-          ))}
+                {title}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${picked}`} className={styles.panel}>

@@ -48,7 +48,7 @@ export function Stats() {
     const offs = icons.map((icon, i) => {
       const go = () =>
         timers.push(
-          window.setTimeout(() => setRun((r) => r.map((v, j) => v || j === i)), 750), // after the pop-in settles
+          window.setTimeout(() => setRun((r) => r.map((v, j) => v || j === i)), 200), // right as the pop-in lands, no pause
         );
       if (icon.hasAttribute('data-swarmed')) go();
       icon.addEventListener('swarmed', go);

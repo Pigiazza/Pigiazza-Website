@@ -23,154 +23,90 @@
   gap: var(--s-4);
 }
 
-@media (min-width: 960px) {
-  .layout {
-    grid-template-columns: 300px minmax(0, 1fr);
-    align-items: start;
-  }
-}
-
-/* The list of services: a scrolling row on phones, a column on desktop. */
-.menu {
-  display: flex;
-  gap: var(--s-2);
+/* Service picker: the same sliding gradient pill as the project filters. */
+.tabsWrap {
   overflow-x: auto;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: 8px var(--gutter);
+  margin: -6px calc(var(--gutter) * -1);
+  padding: 6px var(--gutter);
   scrollbar-width: none;
 }
 
-.menu::-webkit-scrollbar {
+.tabsWrap::-webkit-scrollbar {
   display: none;
 }
 
-@media (min-width: 960px) {
-  .menu {
-    position: sticky;
-    top: 96px;
-    flex-direction: column;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
-}
-
-.option {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--s-3);
-  flex: none;
-  min-height: 56px;
-  padding: 7px 15px 7px 7px;
-  border: 1px solid transparent;
-  border-radius: var(--r-md);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink-soft);
-  font: inherit;
-  text-align: left;
-  background-clip: padding-box;
-  cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    box-shadow 0.3s ease,
-    color 0.3s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .option:hover {
-    background: rgb(255 255 255 / 0.03);
-    color: var(--ink);
-  }
-}
-
-.option[aria-selected='true'] {
-  background:
-    radial-gradient(120% 140% at 0% 50%, rgb(236 72 153 / 0.14), transparent 60%) padding-box,
-    linear-gradient(#0c0c0c, #0c0c0c) padding-box,
-    linear-gradient(140deg, rgb(245 158 11 / 0.6), rgb(236 72 153 / 0.5), rgb(139 92 246 / 0.6)) border-box;
-  box-shadow:
-    inset 0 0 0 1px transparent,
-    0 12px 30px -18px rgb(236 72 153 / 0.6);
-  border: 1px solid transparent;
-  color: var(--ink);
-}
-
-.option[aria-selected='true'] .optFrom {
-  color: #f9a8d4;
-}
-
-/* Same as the nodes in "How an order works": a ring that fills with the gradient. */
-.optIcon {
+.tabs {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
   border-radius: var(--r-pill);
-  background: var(--bg);
-  box-shadow: inset 0 0 0 2px var(--line-strong);
-  color: var(--ink-soft);
-  transition:
-    color 0.4s ease,
-    box-shadow 0.5s ease,
-    transform 0.6s var(--ease-expo);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.optIcon::before {
-  content: '';
+.pill {
   position: absolute;
-  inset: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: var(--pw, 0);
   border-radius: var(--r-pill);
   background: var(--gradient);
-  opacity: 0;
-  transform: scale(0.6);
+  box-shadow: 0 8px 24px -8px rgb(236 72 153 / 0.6);
+  transform: translateX(var(--px, 0));
   transition:
-    opacity 0.4s ease,
-    transform 0.6s var(--ease-expo);
+    transform 0.45s var(--ease-expo),
+    width 0.45s var(--ease-expo);
 }
 
-.optIcon svg {
+.tab {
   position: relative;
-  width: 18px;
-  height: 18px;
-  transition: transform 0.6s var(--ease-expo);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.tab svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.5s var(--ease-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .option:hover .optIcon {
+  .tab:hover {
     color: var(--ink);
-    box-shadow: inset 0 0 0 2px rgb(236 72 153 / 0.5);
   }
 }
 
-.option[aria-selected='true'] .optIcon {
+.tab[aria-selected='true'] {
   color: #fff;
-  box-shadow:
-    0 0 0 5px rgb(236 72 153 / 0.14),
-    0 8px 24px -6px rgb(236 72 153 / 0.6);
 }
 
-.option[aria-selected='true'] .optIcon::before {
-  opacity: 1;
-  transform: none;
+.tab[aria-selected='true'] svg {
+  transform: rotate(-8deg) scale(1.1);
 }
 
-.option[aria-selected='true'] .optIcon svg {
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.optTitle {
-  font-weight: 700;
-}
-
-.optFrom {
-  padding-left: var(--s-3);
-  color: var(--ink-mute);
-  font-size: var(--step--1);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+/* Phones: text only, so all five fit on one line. */
+@media (max-width: 560px) {
+  .tab {
+    padding: 0 11px;
+  }
+  .tab svg {
+    display: none;
+  }
 }
 
 .panel {

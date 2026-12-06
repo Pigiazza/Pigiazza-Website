@@ -39,12 +39,14 @@ export function About() {
             <span className={styles.shine} aria-hidden="true" />
           </div>
         </div>
-        <div className={styles.text} data-reveal>
-          <h2 className={`${styles.heading} display`}>
+        <div className={styles.text}>
+          <h2 className={`${styles.heading} display`} data-reveal>
             <SplitWords text={t.about.heading} />
           </h2>
           {t.about.body.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i} data-reveal style={{ '--rd': `${(i + 1) * 80}ms` } as React.CSSProperties}>
+              {p}
+            </p>
           ))}
         </div>
       </div>

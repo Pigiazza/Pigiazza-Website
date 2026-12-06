@@ -434,7 +434,13 @@ export function BuildIntro() {
               easing: IN_OUT,
               fill: 'forwards',
             });
-            c.el.animate([{ color: c.color }, { color: tint }], { duration: SWARM_FLY * 0.8, delay, fill: 'forwards' });
+            // Set the colour when this cursor leaves for the shape (not with stacked
+            // fill-forwards animations, which could leave the star in mixed colours).
+            const el = c.el;
+            at(delay, () => {
+              el.style.transition = `color ${Math.round(SWARM_FLY * 0.6)}ms ease`;
+              el.style.color = tint;
+            });
             c.color = tint;
             c.pos = p;
           });

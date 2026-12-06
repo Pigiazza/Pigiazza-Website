@@ -41,11 +41,35 @@ function Game() {
     return () => io.disconnect();
   }, []);
 
+  // Autoplay: a new shot every 5s while the stage is on screen (the bar on the
+  // active thumbnail is only the visual timer).
+  const go = (d: number) => setActive((a) => (a + d + SHOTS.length) % SHOTS.length);
+  useEffect(() => {
+    if (!inView) return;
+    const id = window.setTimeout(() => go(1), 5000);
+    return () => clearTimeout(id);
+  }, [active, inView]);
+
+  // Swipe left/right on the photo to change it.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - start.y) * 1.5) go(dx < 0 ? 1 : -1);
+  };
+
   return (
     <article className={styles.game} data-spot data-reveal="scale">
       <span className={styles.gameGlow} aria-hidden="true" />
       <div ref={stageRef} className={styles.stage} data-playing={inView || undefined}>
-        <div className={styles.shots}>
+        <div className={styles.shots} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {SHOTS.map((_, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -75,14 +99,7 @@ function Game() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={shot(i, 720)} alt="" loading="lazy" />
-                {i === active && (
-                  <span
-                    key={active}
-                    className={styles.progress}
-                    aria-hidden="true"
-                    onAnimationEnd={() => setActive((a) => (a + 1) % SHOTS.length)}
-                  />
-                )}
+                {i === active && <span key={active} className={styles.progress} aria-hidden="true" />}
               </button>
             </li>
           ))}

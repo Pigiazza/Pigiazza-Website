@@ -707,31 +707,13 @@
   }
 }
 
-/* Phones: no "my game" badge, and the thumbnails turn into story-style bars along the top. */
+/* Phones: no "my game" badge and no thumbnails; swipe the photo instead. */
 @media (max-width: 699px) {
-  .eyebrow {
-    display: none;
-  }
+  .eyebrow,
   .thumbs {
-    top: 10px;
-    bottom: auto;
-    left: 10px;
-    right: 10px;
-    gap: 4px;
-  }
-  .thumb,
-  .thumb[aria-pressed='true'] {
-    aspect-ratio: auto;
-    height: 3px;
-    border-radius: var(--r-pill);
-    background: rgb(255 255 255 / 0.3);
-    box-shadow: none;
-    opacity: 1;
-  }
-  .thumb img {
     display: none;
   }
-  .progress {
-    height: 100%;
+  .shots {
+    touch-action: pan-y;
   }
 }
